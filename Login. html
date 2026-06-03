@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page Demo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .login-card {
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      padding: 2rem 2rem 2.5rem;
+      width: 100%;
+      max-width: 420px;
+      transition: transform 0.2s ease;
+    }
+
+    .login-card:hover {
+      transform: translateY(-5px);
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    .input-group {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: #555;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      font-size: 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 1rem;
+      transition: all 0.2s;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #764ba2;
+      box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.2);
+    }
+
+    button {
+      width: 100%;
+      padding: 0.8rem;
+      background: linear-gradient(to right, #667eea, #764ba2);
+      color: white;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 1rem;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      margin-top: 0.5rem;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .message {
+      text-align: center;
+      margin-top: 1.25rem;
+      font-size: 0.9rem;
+      padding: 0.5rem;
+      border-radius: 1rem;
+      transition: all 0.2s;
+    }
+
+    .error {
+      background-color: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .success {
+      background-color: #dcfce7;
+      color: #166534;
+    }
+
+    .demo-note {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #6c757d;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+<div class="login-card">
+  <h2>🔐 Login</h2>
+  <form id="loginForm">
+    <div class="input-group">
+      <label>Email or Username</label>
+      <input type="text" id="username" placeholder="demo@example.com or admin" autocomplete="off">
+    </div>
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="••••••••">
+    </div>
+    <button type="submit">Sign In</button>
+    <div id="message" class="message"></div>
+    <div class="demo-note">
+      ⚡ Demo credentials: <strong>admin / password</strong> or <strong>user@test.com / 1234</strong>
+    </div>
+  </form>
+</div>
+
+<script>
+  (function() {
+    const form = document.getElementById('loginForm');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const messageDiv = document.getElementById('message');
+
+    // Mock user database
+    const validUsers = [
+      { username: 'admin', password: 'password' },
+      { username: 'demo@example.com', password: 'demo123' },
+      { username: 'user@test.com', password: '1234' }
+    ];
+
+    function showMessage(text, type) {
+      messageDiv.textContent = text;
+      messageDiv.classList.remove('error', 'success');
+      messageDiv.classList.add(type === 'error' ? 'error' : 'success');
+      // Auto clear after 3 seconds if it's a success
+      if (type === 'success') {
+        setTimeout(() => {
+          if (messageDiv.textContent === text) {
+            messageDiv.textContent = '';
+            messageDiv.classList.remove('success');
+          }
+        }, 3000);
+      }
+    }
+
+    function authenticate(username, password) {
+      if (!username.trim() || !password.trim()) {
+        showMessage('❌ Please enter both username and password', 'error');
+        return false;
+      }
+      const user = validUsers.find(u => u.username === username.trim() && u.password === password);
+      if (user) {
+        showMessage(`✅ Welcome, ${username.trim()}! (mock login successful)`, 'success');
+        // Optional: redirect or store token in sessionStorage
+        // sessionStorage.setItem('loggedIn', 'true');
+        // window.location.href = '/dashboard.html';
+        return true;
+      } else {
+        showMessage('❌ Invalid username or password', 'error');
+        return false;
+      }
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = usernameInput.value;
+      const password = passwordInput.value;
+      authenticate(username, password);
+    });
+  })();
+</script>
+</body>
+</html>
